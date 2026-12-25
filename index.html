@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101d22">
+  <title>Last Stand — Keep the Wall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Last Stand home"><span class="brand-mark">✦</span><span>LAST<span class="brand-light">STAND</span></span></a>
+      <div class="chapter"><span class="chapter-dot"></span> THE NORTHERN FRONT <span class="chapter-divider">/</span> <b id="waveLabel">WAVE 01</b></div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="battlefield" aria-label="Battlefield">
+      <canvas id="game" aria-label="Game battlefield. Pull back from your archer and release to shoot."></canvas>
+      <div class="battle-hud">
+        <div class="objective-card"><div class="objective-icon">⚑</div><div><span class="eyebrow">YOUR OBJECTIVE</span><strong>Break the siege</strong><small>Hold your wall. Take their keep.</small></div></div>
+        <div class="fort-status">
+          <div class="fort-row"><span class="fort-symbol">⬟</span><span>YOUR WALL</span><b id="wallValue">100%</b></div>
+          <div class="bar-track"><span id="wallBar" class="bar-fill wall-fill"></span></div>
+          <div class="fort-row enemy-row"><span class="fort-symbol">◆</span><span>ENEMY KEEP</span><b id="keepValue">100%</b></div>
+          <div class="bar-track"><span id="keepBar" class="bar-fill keep-fill"></span></div>
+        </div>
+        <div class="wave-toast" id="waveToast"><span class="toast-kicker">INCOMING</span><strong>Wave 1</strong><small>Scouts at the gate</small></div>
+      </div>
+      <div class="aim-hint" id="aimHint"><span class="hint-key">↙</span><span><b>PULL BACK</b> to aim <i>·</i> release to fire</span></div>
+      <div class="battle-feed" id="battleFeed" aria-live="polite"></div>
+      <div class="start-overlay" id="startOverlay">
+        <div class="intro-card">
+          <div class="crest">✦</div><span class="eyebrow">THE KINGDOM NEEDS YOU</span>
+          <h1>One wall.<br><em>No retreat.</em></h1>
+          <p>Draw your bow. Hold the line.<br>Make their keep fall before yours does.</p>
+          <button class="primary-button" id="startButton">TAKE YOUR POST <span>→</span></button>
+          <small>DRAG BACK FROM YOUR ARCHER · RELEASE TO SHOOT</small>
+        </div>
+      </div>
+      <div class="end-overlay hidden" id="endOverlay"><div class="end-card"><span class="eyebrow" id="endEyebrow">THE BATTLE IS OVER</span><h2 id="endTitle">Victory!</h2><p id="endText"></p><button class="primary-button" id="restartButton">FIGHT AGAIN <span>↻</span></button></div></div>
+    </section>
+
+    <footer class="command-bar">
+      <div class="treasury"><span class="coin-icon">¢</span><div><strong id="goldValue">120</strong><small>GOLD</small></div></div>
+      <div class="shop-heading"><span>REINFORCEMENTS</span><small>Every blade buys you time</small></div>
+      <div class="shop-items">
+        <button class="shop-card" data-unit="militia" aria-label="Hire militia for 60 gold"><span class="unit-art militia-art">⚔</span><span class="unit-copy"><b>Militia</b><small>Quick to the line</small></span><span class="unit-cost"><i>¢</i>60</span></button>
+        <button class="shop-card" data-unit="ranger" aria-label="Hire rangers for 100 gold"><span class="unit-art ranger-art">➶</span><span class="unit-copy"><b>Rangers</b><small>Covering fire</small></span><span class="unit-cost"><i>¢</i>100</span></button>
+        <button class="shop-card" data-unit="knight" aria-label="Hire a knight for 160 gold"><span class="unit-art knight-art">♞</span><span class="unit-copy"><b>Knight</b><small>Heavy charge</small></span><span class="unit-cost"><i>¢</i>160</span></button>
+      </div>
+      <div class="wave-info"><span class="wave-icon">◷</span><div><b id="waveCountdown">READY</b><small>NEXT WAVE</small></div></div>
+    </footer>
+    <div class="mobile-tip">Pull back from the archer to aim · release to shoot</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
