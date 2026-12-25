@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#111822">
+  <title>LAST LIGHT — Hold the wall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Last Light home"><span class="brand-mark">✦</span><span>LAST<span class="brand-light">LIGHT</span></span></a>
+      <div class="chapter"><span class="chapter-kicker">THE NORTHERN FRONT</span><span class="chapter-name">ASHEN PASS <span class="chapter-dot">·</span> DAY <b id="dayNumber">01</b></span></div>
+      <div class="resources"><div class="coin-icon">◈</div><div><span class="resource-label">WAR CHEST</span><strong id="goldValue">180</strong></div><button class="sound-button" id="soundButton" aria-label="Toggle sound">♫</button></div>
+    </header>
+    <section class="battlefield" aria-label="Game battlefield">
+      <canvas id="game" aria-label="Aim by pulling back from your archer and release to fire"></canvas>
+      <div class="canvas-shade"></div>
+      <div class="battle-hud">
+        <div class="wave-card"><span class="wave-icon">⚑</span><div><small>INCOMING</small><strong>WAVE <span id="waveNumber">1</span></strong></div><i class="wave-live"></i></div>
+        <div class="wave-progress"><div id="waveProgress"></div></div>
+        <div class="base-card"><span class="base-icon">⬟</span><div class="base-copy"><small>YOUR KEEP</small><strong id="wallHealth">100%</strong></div><div class="health-track"><span id="healthFill"></span></div></div>
+      </div>
+      <div class="aim-hint" id="aimHint"><span class="hint-mouse">↙</span><span><b>PULL BACK</b> TO AIM <em>·</em> RELEASE TO FIRE</span></div>
+      <div class="combo-toast" id="comboToast"></div>
+      <div class="game-over" id="gameOver"><div class="end-emblem">✦</div><span class="eyebrow">THE PASS HAS FALLEN</span><h2>THE WALL<br><i>WENT DARK.</i></h2><p id="finalStats">You held the line.</p><button id="restartButton" class="restart-button">DEFEND AGAIN <span>↻</span></button></div>
+      <div class="victory-toast" id="victoryToast"><b>WAVE BROKEN</b><span>Take a breath. The next host is coming.</span><i>+ 40 ◈</i></div>
+    </section>
+    <footer class="command-deck">
+      <div class="aim-readout"><span class="ready-dot"></span><div><strong id="commandTitle">YOUR TURN, WARDEN</strong><small id="commandSub">The pass won't hold itself.</small></div><kbd>DRAG &amp; RELEASE</kbd></div>
+      <div class="recruit-divider"></div>
+      <div class="recruit-heading"><span>REINFORCEMENTS</span><small>HIRE FOR THE WALL <b>↓</b></small></div>
+      <div class="recruit-buttons">
+        <button class="recruit-card" data-unit="guard"><span class="unit-icon guard-icon">♜</span><span class="unit-copy"><b>WALL GUARD</b><small>Holds the line</small></span><span class="unit-cost">◈ 80</span></button>
+        <button class="recruit-card" data-unit="ranger"><span class="unit-icon ranger-icon">➶</span><span class="unit-copy"><b>RANGER</b><small>Covering fire</small></span><span class="unit-cost">◈ 120</span></button>
+        <button class="recruit-card" data-unit="knight"><span class="unit-icon knight-icon">♞</span><span class="unit-copy"><b>IRON KNIGHT</b><small>Breaks the charge</small></span><span class="unit-cost">◈ 180</span></button>
+      </div>
+      <div class="deck-footer"><span><i>✦</i> HEADSHOTS DEAL <b>2× DAMAGE</b></span><span class="key-help"><kbd>SPACE</kbd> QUICK SHOT <b>·</b> <kbd>R</kbd> RESTART</span></div>
+    </footer>
+  </main>
+  <div class="mobile-tip">Pull back from the archer to aim</div>
+  <script src="game.js"></script>
+</body>
+</html>
